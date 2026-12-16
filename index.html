@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Build your automotive recycling empire in SCRAP EMPIRE.">
+  <title>SCRAP EMPIRE — Automotive Tycoon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="yard" aria-label="Interactive 3D scrapyard"></canvas>
+    <div class="scene-vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">SE<span>↗</span></div><div><strong>SCRAP<span>EMPIRE</span></strong><small>AUTOMOTIVE TYCOON</small></div></div>
+      <div class="top-stats">
+        <div class="stat cash-stat"><i>＄</i><div><small>CASH</small><b id="cash">$0</b></div><span class="trend">↗</span></div>
+        <div class="stat"><i class="rep-icon">✦</i><div><small>REPUTATION</small><b><span id="rep">0</span><em>/100</em></b></div></div>
+        <button id="dayBtn" class="day-pill"><span>DAY <b id="day">1</b></span><i>▶</i></button>
+      </div>
+    </header>
+    <section class="left-rail">
+      <div class="level-card"><div class="level-top"><span>YARD LEVEL</span><b id="level">01</b></div><div class="xp-track"><i id="xpBar"></i></div><small id="xpText">Rookie dismantler</small></div>
+      <button class="rail-button" id="mapBtn"><span>⌖</span><b id="cameraLabel">YARD VIEW</b></button>
+      <button class="rail-button" id="soundBtn"><span>♫</span><b>SOUND ON</b></button>
+    </section>
+    <div class="scene-caption"><span class="live-dot"></span><span id="sceneStatus">YOUR YARD · NORTH LOT</span><span class="caption-line"></span><span>DRAG TO ORBIT</span></div>
+    <section class="mission-card" id="missionCard"><div class="mission-head"><span class="mission-tag"><i>✦</i> DAILY CONTRACT</span><button id="contractRefresh" aria-label="Refresh contract">↻</button></div><b id="missionTitle">A fresh start</b><p id="missionDesc">Process your first vehicle and prove this yard has a future.</p><div class="mission-foot"><span>REWARD <b id="missionReward">$540</b></span><button id="missionAction">VIEW JOB <span>↗</span></button></div></section>
+    <div class="toast" id="toast" role="status"></div>
+    <nav class="action-dock" aria-label="Business actions">
+      <button class="dock-item active" data-panel="yard"><span class="dock-icon">▦</span><span>YARD</span><i class="dock-pip"></i></button>
+      <button class="dock-item" data-panel="auction"><span class="dock-icon">↗</span><span>AUCTION</span><i class="badge" id="auctionBadge">3</i></button>
+      <button class="dock-item" data-panel="workshop"><span class="dock-icon">⚙</span><span>WORKSHOP</span></button>
+      <button class="dock-item" data-panel="market"><span class="dock-icon">▤</span><span>PARTS</span></button>
+      <button class="dock-item" data-panel="empire"><span class="dock-icon">⌂</span><span>EMPIRE</span></button>
+    </nav>
+    <aside class="panel-wrap" id="panelWrap" aria-hidden="true"><div class="panel-scrim" id="panelScrim"></div><section class="game-panel" id="panel"><div class="panel-grab"></div><div class="panel-content" id="panelContent"></div></section></aside>
+    <div class="onboard" id="onboard"><span>YOUR FIRST YARD</span><b>Turn the wreck into a business.</b><p>Buy a salvage vehicle at auction, then dismantle it for parts and scrap.</p><button id="onboardBtn">LET'S GET TO WORK <span>→</span></button></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
