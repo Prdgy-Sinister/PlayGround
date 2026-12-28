@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Full Gas — Footwork Drift: a night-street manual-gearbox drift racer with 15 cars, engine swaps and a live dyno tuning bay.">
+  <title>Full Gas — Footwork Drift</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1024'/%3E%3Cpath d='M12 46c8-4 10-20 24-24 6-2 12-2 16 0-6 5-8 9-12 16-4 9-14 12-28 8z' fill='%23ffd23f'/%3E%3Ccircle cx='24' cy='48' r='7' fill='%23ff3d5a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar" id="topbar">
+      <button class="brand" data-nav="garage" aria-label="Full Gas garage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M5 30c4-3 6-14 16-17 4-2 9-2 13 0-4 3-6 6-9 11-4 6-10 8-20 6z" fill="#ffd23f"/><circle cx="13" cy="32" r="5" fill="#ff3d5a"/><path d="M22 12c2-4 6-6 11-6-2 3-3 5-3 8" fill="none" stroke="#37d5ff" stroke-width="3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>FULL GAS</strong><small>Footwork Drift</small></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-pill" data-nav="garage">Garage</button>
+        <button class="nav-pill" data-nav="maps">Maps</button>
+        <button class="nav-pill" data-nav="upgrades">Upgrades</button>
+      </nav>
+      <div class="top-right">
+        <button class="cash-badge" id="cashBadge" title="Garage funds" aria-label="Garage funds">
+          <span class="cash-symbol">$</span><span id="cashValue">30,000</span>
+        </button>
+        <button class="icon-btn" id="soundBtn" title="Sound on/off" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24" class="ico-sound-on"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5c1.4 1.6 1.4 5.4 0 7M18.5 6c2.8 3.2 2.8 8.8 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" class="ico-sound-off"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="helpBtn" title="How to play" aria-label="How to play">?</button>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+  <div id="raceView" class="race-view hidden" aria-label="Race"></div>
+  <div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <div id="boot" class="boot">
+    <div class="boot-inner">
+      <span class="boot-kicker">NIGHT SHIFT GARAGE</span>
+      <strong>FULL GAS</strong>
+      <em>Footwork Drift</em>
+      <div class="boot-bar"><i></i></div>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
